@@ -1,0 +1,16 @@
+# Identity + bootstrap. Real config is served by config-server. See:
+#   config-server/src/main/resources/config/loan-service.yml
+#   config-server/src/main/resources/config/application.yml  (shared)
+spring:
+  application:
+    name: loan-service
+  config:
+    import: 'optional:configserver:http://localhost:8888'
+
+# Developer-machine log overrides (truly local).
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    com.cts.loanservice: DEBUG

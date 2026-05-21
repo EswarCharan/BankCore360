@@ -1,0 +1,14 @@
+# Identity + bootstrap. Real config is served by config-server. See:
+#   config-server/src/main/resources/config/transaction-service.yml
+#   config-server/src/main/resources/config/application.yml  (shared)
+spring:
+  application:
+    name: transaction-service
+  config:
+    import: 'optional:configserver:http://localhost:8888'
+
+# Developer-machine log overrides (truly local).
+logging:
+  level:
+    org.cts.transactionservice: DEBUG
+    org.springframework.security: INFO

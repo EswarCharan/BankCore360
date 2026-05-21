@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1280, initial-scale=1" />
+<title>BankCore360 — Project Overview</title>
+<style>
+  :root {
+    --c-bg-1:        #0a1a3a;
+    --c-bg-2:        #1e3a8a;
+    --c-bg-3:        #2563eb;
+    --c-card-bg:     #ffffff;
+    --c-card-shadow: 0 8px 28px rgba(15,23,42,.18);
+    --c-text:        #0f172a;
+    --c-text-2:      #334155;
+    --c-text-3:      #64748b;
+    --c-accent:      #fbbf24;
+
+    --c-customer:    #2563eb;
+    --c-customer-2:  #3b82f6;
+    --c-csr:         #9333ea;
+    --c-csr-2:       #a855f7;
+    --c-bm:          #15803d;
+    --c-bm-2:        #16a34a;
+    --c-lm:          #ea580c;
+    --c-lm-2:        #f97316;
+    --c-admin:       #be123c;
+    --c-admin-2:     #e11d48;
+
+    --font: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    font-family: var(--font);
+    color: var(--c-text);
+    background: radial-gradient(circle at top left, #1e3a8a 0%, #0a1a3a 60%, #050a1c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  /* 16:9 slide — fixed dimensions so it screenshots / prints cleanly */
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: linear-gradient(140deg, #ffffff 0%, #f5f8ff 50%, #eef3ff 100%);
+    border-radius: 16px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    padding: 36px 44px 28px;
+    position: relative;
+  }
+
+  /* Decorative gradient bar at the very top */
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg,
+      var(--c-customer) 0%,
+      var(--c-csr) 25%,
+      var(--c-bm) 50%,
+      var(--c-lm) 75%,
+      var(--c-admin) 100%);
+  }
+
+  /* ── Header ──────────────────────────────────────────────────────── */
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .brand-main {
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-suffix {
+    font-size: 44px;
+    font-weight: 300;
+    color: #60a5fa;
+    letter-spacing: -1px;
+  }
+  .header-meta {
+    text-align: right;
+    color: var(--c-text-3);
+    font-size: 12px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+  .header-meta strong { color: var(--c-text-2); font-weight: 700; }
+
+  /* ── Lead paragraph (what / who) ────────────────────────────────── */
+  .lead {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 22px;
+  }
+  .what, .who {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .lead-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--c-text-3);
+    margin-bottom: 4px;
+  }
+  .what p, .who p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--c-text-2);
+  }
+  .what p strong { color: var(--c-text); font-weight: 700; }
+
+  /* ── Role grid ──────────────────────────────────────────────────── */
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    align-content: start;
+  }
+  .role {
+    background: var(--c-card-bg);
+    border-radius: 12px;
+    box-shadow: var(--c-card-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-top: 4px solid currentColor;
+  }
+  .role-head {
+    padding: 12px 14px 10px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 100%);
+  }
+  .role-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    line-height: 1.2;
+  }
+  .role-tag {
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: .9;
+  }
+  .role-body {
+    padding: 12px 14px 14px;
+    flex: 1;
+  }
+  .role-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .role-body li {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--c-text-2);
+    padding-left: 12px;
+    position: relative;
+  }
+  .role-body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .55;
+  }
+
+  /* Per-role color tokens (consumed by border-top + gradients) */
+  .role.customer { color: var(--c-customer); --g1: var(--c-customer-2); --g2: var(--c-customer); }
+  .role.csr      { color: var(--c-csr);      --g1: var(--c-csr-2);      --g2: var(--c-csr); }
+  .role.bm       { color: var(--c-bm);       --g1: var(--c-bm-2);       --g2: var(--c-bm); }
+  .role.lm       { color: var(--c-lm);       --g1: var(--c-lm-2);       --g2: var(--c-lm); }
+  .role.admin    { color: var(--c-admin);    --g1: var(--c-admin-2);    --g2: var(--c-admin); }
+
+  /* ── Footer / signature stripe ──────────────────────────────────── */
+  .footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--c-text-3);
+    letter-spacing: .6px;
+  }
+  .footer-tech {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: #eef2ff;
+    color: #1e40af;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <section class="slide">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-main">BankCore</span><span class="brand-suffix">360</span>
+      </div>
+      <div class="header-meta">
+        <div><strong>Project Overview</strong></div>
+        <div>Retail Banking · Microservices Architecture</div>
+      </div>
+    </header>
+
+    <!-- ── What / Who ── -->
+    <div class="lead">
+      <div class="what">
+        <div class="lead-label">What it is</div>
+        <p>
+          A <strong>cloud-native retail banking platform</strong> that unifies customer
+          onboarding, account servicing, payments, and end-to-end loan origination behind
+          a single secured API gateway — backed by independently scalable Spring Boot
+          microservices, Kafka-driven event flows, and a React single-page client.
+        </p>
+      </div>
+      <div class="who">
+        <div class="lead-label">Built for</div>
+        <p>
+          <strong>Retail banking customers</strong> using the self-service portal — and
+          the <strong>in-branch staff</strong> who onboard, support, and underwrite for
+          them.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── Roles ── -->
+    <div class="roles">
+
+      <div class="role customer">
+        <div class="role-head">
+          <div class="role-name">Customer</div>
+          <div class="role-tag">Self-service · Public</div>
+        </div>
+        <div class="role-body">
+          <ul>
+            <li>Register online, submit KYC, choose a home branch</li>
+            <li>Request new accounts (Savings, Current, Salary)</li>
+            <li>View balances, statements, and transaction history</li>
+            <li>Initiate transfers and self-transfers between own accounts</li>
+            <li>Apply for loans across five product types and track decisions live</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role csr">
+        <div class="role-head">
+          <div class="role-name">Customer Service Rep</div>
+          <div class="role-tag">CSR · Branch-bound</div>
+        </div>
+        <div class="role-body">
+          <ul>
+            <li>Front-desk operations for a single branch</li>
+            <li>Approve or reject pending account-opening requests</li>
+            <li>Process over-the-counter cash deposits</li>
+            <li>Run KYC verification on submitted documents</li>
+            <li>Attach and verify collateral for secured-loan applications</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role bm">
+        <div class="role-head">
+          <div class="role-name">Branch Manager</div>
+          <div class="role-tag">Operations · Branch-bound</div>
+        </div>
+        <div class="role-body">
+          <ul>
+            <li>Oversees every customer, account, and transaction in the branch</li>
+            <li>Blocks or closes accounts when fraud or compliance triggers fire</li>
+            <li>Soft-deletes customer records</li>
+            <li>Reviews loan portfolios at the branch level</li>
+            <li>Performs every CSR action plus elevated approvals</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role lm">
+        <div class="role-head">
+          <div class="role-name">Loan Manager</div>
+          <div class="role-tag">Underwriting · Branch-bound</div>
+        </div>
+        <div class="role-body">
+          <ul>
+            <li>Picks up applications flagged <em>Needs Review</em> by the rule engine</li>
+            <li>Inspects risk score, snapshot metrics, and collateral</li>
+            <li>Issues the final <em>Officer Approve</em> or <em>Officer Reject</em> verdict</li>
+            <li>Owns loan portfolio quality for the branch</li>
+            <li>Never overrides decisions on already-disbursed loans</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="role admin">
+        <div class="role-head">
+          <div class="role-name">Admin</div>
+          <div class="role-tag">System-wide · Unrestricted</div>
+        </div>
+        <div class="role-body">
+          <ul>
+            <li>Onboards every staff member across every branch</li>
+            <li>Creates, updates, and retires branches in the network</li>
+            <li>Restores soft-deleted customer records for audit</li>
+            <li>Cross-branch visibility — no branch filter applied</li>
+            <li>Holds the union of every other role's permissions</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+      <div>Spring Cloud · Kafka · MySQL · React · TanStack Query</div>
+      <div class="footer-tech">
+        <span class="pill">JWT secured</span>
+        <span class="pill">RBAC enforced</span>
+        <span class="pill">Eureka discovery</span>
+      </div>
+    </footer>
+
+  </section>
+</body>
+</html>

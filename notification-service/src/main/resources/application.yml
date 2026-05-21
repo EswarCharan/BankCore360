@@ -1,0 +1,8 @@
+# Identity + bootstrap. Real config is served by config-server. See:
+#   config-server/src/main/resources/config/notification-service.yml
+#   config-server/src/main/resources/config/application.yml  (shared)
+spring:
+  application:
+    name: notification-service
+  config:
+    import: 'optional:configserver:http://localhost:8888'

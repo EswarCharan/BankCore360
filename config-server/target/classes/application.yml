@@ -1,0 +1,28 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/config
+  profiles:
+    active: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+
+# config-server is foundational infrastructure — services pull config from it
+# before they register with Eureka. Don't make config-server itself depend on
+# Eureka or we create a circular startup dependency. The Eureka client starter
+# is on the classpath (transitive); disable it explicitly so it doesn't try to
+# register on its own with defaults.
+eureka:
+  client:
+    enabled: false

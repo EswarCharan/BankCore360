@@ -1,0 +1,9 @@
+# Identity + bootstrap. Real config (port, routes, CORS, swagger urls) is served
+# by config-server. See:
+#   config-server/src/main/resources/config/api-gateway.yml
+#   config-server/src/main/resources/config/application.yml  (shared)
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: 'optional:configserver:http://localhost:8888'

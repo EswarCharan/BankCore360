@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# SHARED CONFIG — inherited by EVERY service that imports from this config-server.
+#
+# Spring Cloud Config merge order (highest priority wins):
+#   1. Environment variables
+#   2. config-server/<service-name>.yml      ← service-specific overrides
+#   3. config-server/application.yml         ← THIS file (shared defaults)
+#   4. Local <service>/application.yml       ← only identity + import + logging
+#
+# Anything that's TRULY THE SAME for all services belongs here.
+# Anything service-specific belongs in <service-name>.yml.
+# ─────────────────────────────────────────────────────────────────────────────
+
+spring:
+  # Every service that uses Kafka points at the same broker in this dev setup.
+  kafka:
+    bootstrap-servers: localhost:9092
+
+# Common Eureka client + instance settings. Every service registers the same
+# way; only auth-service overrides ip-address (kept in its own <service>.yml
+# for clarity).
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+# Actuator default exposure. Services that need more (e.g. circuit-breaker
+# metrics on customer-service) override in their own <service-name>.yml.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized

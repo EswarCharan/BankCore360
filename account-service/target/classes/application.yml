@@ -1,0 +1,22 @@
+# Identity + bootstrap. Real config (port, DB, JWT, Kafka, Feign, Eureka, etc.)
+# is served by config-server. See:
+#   config-server/src/main/resources/config/account-service.yml
+#   config-server/src/main/resources/config/application.yml  (shared)
+spring:
+  application:
+    name: account-service
+  config:
+    import: 'optional:configserver:http://localhost:8888'
+
+# Developer-machine log overrides (truly local).
+logging:
+  level:
+    org.cts.bankcore360: DEBUG
+    org.springframework.security: INFO
+    org.springframework.cloud.openfeign: DEBUG
+    org.apache.kafka.clients.NetworkClient: ERROR
+    org.apache.kafka.clients.producer.internals.Sender: ERROR
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n'
+  file:
+    name: logs/account-service.log

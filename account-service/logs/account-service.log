@@ -1,0 +1,94 @@
+2026-05-19T17:14:29.920+05:30  INFO 4964 --- [account-service] [main] o.c.b.account.AccountServiceApplication  : Starting AccountServiceApplication using Java 21 with PID 4964 (C:\Users\2485102\bankcorev1\account-service\target\classes started by 2485102 in C:\Users\2485102\bankcorev1\account-service)
+2026-05-19T17:14:29.942+05:30 DEBUG 4964 --- [account-service] [main] o.c.b.account.AccountServiceApplication  : Running with Spring Boot v3.5.14, Spring v6.2.18
+2026-05-19T17:14:29.943+05:30  INFO 4964 --- [account-service] [main] o.c.b.account.AccountServiceApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-05-19T17:14:30.045+05:30  INFO 4964 --- [account-service] [main] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-05-19T17:14:30.045+05:30  INFO 4964 --- [account-service] [main] o.s.c.c.c.ConfigServerConfigDataLoader   : Located environment: name=account-service, profiles=[default], label=null, version=null, state=null
+2026-05-19T17:14:31.133+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: file [C:\Users\2485102\bankcorev1\account-service\target\classes\org\cts\bankcore360\account\client\BranchServiceFeignClient.class]
+2026-05-19T17:14:31.133+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: file [C:\Users\2485102\bankcorev1\account-service\target\classes\org\cts\bankcore360\account\client\CustomerServiceFeignClient.class]
+2026-05-19T17:14:31.133+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: file [C:\Users\2485102\bankcorev1\account-service\target\classes\org\cts\bankcore360\account\client\NotificationServiceClient.class]
+2026-05-19T17:14:31.133+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: file [C:\Users\2485102\bankcorev1\account-service\target\classes\org\cts\bankcore360\account\client\UserServiceFeignClient.class]
+2026-05-19T17:14:31.624+05:30  INFO 4964 --- [account-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-19T17:14:31.913+05:30  INFO 4964 --- [account-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 272 ms. Found 2 JPA repository interfaces.
+2026-05-19T17:14:32.349+05:30  INFO 4964 --- [account-service] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6bcf96e1-f278-3963-8a43-120086592077
+2026-05-19T17:14:33.448+05:30  INFO 4964 --- [account-service] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+2026-05-19T17:14:33.471+05:30  INFO 4964 --- [account-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-19T17:14:33.471+05:30  INFO 4964 --- [account-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-19T17:14:33.623+05:30  INFO 4964 --- [account-service] [main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-05-19T17:14:33.623+05:30  INFO 4964 --- [account-service] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3575 ms
+2026-05-19T17:14:33.718+05:30 DEBUG 4964 --- [account-service] [main] o.c.b.a.s.JwtAuthenticationFilter        : Filter 'jwtAuthenticationFilter' configured for use
+2026-05-19T17:14:33.995+05:30  INFO 4964 --- [account-service] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-19T17:14:34.144+05:30  INFO 4964 --- [account-service] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.49.Final
+2026-05-19T17:14:34.222+05:30  INFO 4964 --- [account-service] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-19T17:14:34.869+05:30  INFO 4964 --- [account-service] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-19T17:14:34.955+05:30  INFO 4964 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-19T17:14:35.375+05:30  INFO 4964 --- [account-service] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7ee9920a
+2026-05-19T17:14:35.382+05:30  INFO 4964 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-19T17:14:35.531+05:30  WARN 4964 --- [account-service] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-19T17:14:35.575+05:30  INFO 4964 --- [account-service] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.44
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-19T17:14:37.260+05:30  INFO 4964 --- [account-service] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-19T17:14:37.495+05:30  INFO 4964 --- [account-service] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-19T17:14:37.520+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2026-05-19T17:14:37.791+05:30  WARN 4964 --- [account-service] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-19T17:14:37.956+05:30  INFO 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'auth-service' URL not provided. Will try picking an instance via load-balancing.
+2026-05-19T17:14:38.053+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2026-05-19T17:14:38.095+05:30  INFO 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'customer-service' URL not provided. Will try picking an instance via load-balancing.
+2026-05-19T17:14:38.113+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2026-05-19T17:14:38.149+05:30  INFO 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'auth-service' URL not provided. Will try picking an instance via load-balancing.
+2026-05-19T17:14:39.215+05:30  INFO 4964 --- [account-service] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-05-19T17:14:39.590+05:30 DEBUG 4964 --- [account-service] [main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2026-05-19T17:14:40.776+05:30  INFO 4964 --- [account-service] [main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-05-19T17:14:40.840+05:30  WARN 4964 --- [account-service] [main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-05-19T17:14:40.921+05:30  INFO 4964 --- [account-service] [main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-05-19T17:14:40.981+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-05-19T17:14:40.992+05:30  INFO 4964 --- [account-service] [main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-05-19T17:14:41.014+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-05-19T17:14:41.014+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-05-19T17:14:41.016+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-05-19T17:14:41.016+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-05-19T17:14:41.016+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-05-19T17:14:41.016+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-05-19T17:14:41.016+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-05-19T17:14:41.523+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-05-19T17:14:41.527+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 10
+2026-05-19T17:14:41.531+05:30  INFO 4964 --- [account-service] [main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-05-19T17:14:41.534+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1779191081531 with initial instances count: 4
+2026-05-19T17:14:41.544+05:30  INFO 4964 --- [account-service] [main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application ACCOUNT-SERVICE with eureka with status UP
+2026-05-19T17:14:41.544+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1779191081544, current=UP, previous=STARTING]
+2026-05-19T17:14:41.547+05:30  INFO 4964 --- [account-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ACCOUNT-SERVICE/LTIN665881.cts.com:account-service:8083: registering service...
+2026-05-19T17:14:41.556+05:30  INFO 4964 --- [account-service] [main] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application ACCOUNT-SERVICE with eureka with status DOWN
+2026-05-19T17:14:41.556+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1779191081556, current=DOWN, previous=UP]
+2026-05-19T17:14:41.556+05:30  WARN 4964 --- [account-service] [main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-05-19T17:14:41.566+05:30  INFO 4964 --- [account-service] [main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-19T17:14:41.568+05:30  INFO 4964 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-19T17:14:41.584+05:30  INFO 4964 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-05-19T17:14:41.587+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2026-05-19T17:14:41.665+05:30  INFO 4964 --- [account-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ACCOUNT-SERVICE/LTIN665881.cts.com:account-service:8083 - registration status: 204
+2026-05-19T17:14:41.665+05:30  INFO 4964 --- [account-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ACCOUNT-SERVICE/LTIN665881.cts.com:account-service:8083: registering service...
+2026-05-19T17:14:41.674+05:30  INFO 4964 --- [account-service] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ACCOUNT-SERVICE/LTIN665881.cts.com:account-service:8083 - registration status: 204
+2026-05-19T17:14:41.674+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2026-05-19T17:14:41.750+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_ACCOUNT-SERVICE/LTIN665881.cts.com:account-service:8083 - deregister  status: 200
+2026-05-19T17:14:41.750+05:30  INFO 4964 --- [account-service] [main] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+2026-05-19T17:14:41.770+05:30  INFO 4964 --- [account-service] [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-05-19T17:14:41.806+05:30 ERROR 4964 --- [account-service] [main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8083 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8083 or configure this application to listen on another port.
+

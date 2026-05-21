@@ -1,0 +1,70 @@
+server:
+  port: 9080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**, /users/**, /branches/**
+        - id: customer-service
+          uri: lb://customer-service
+          predicates:
+            - Path=/customers/**
+          filters:
+            - PrefixPath=/api/v1
+        - id: account-service
+          uri: lb://account-service
+          predicates:
+            - Path=/accounts/**, /account-requests/**
+          filters:
+            - PrefixPath=/api/v1
+        - id: transaction-service
+          uri: lb://transaction-service
+          predicates:
+            - Path=/transactions/**
+        - id: loan-service
+          uri: lb://loan-service
+          predicates:
+            - Path=/loans/**, /csr/**, /officer/**, /admin/loans/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/notifications/**
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
+              - Accept
+            allowCredentials: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: auth-service
+        url: http://localhost:8087/v3/api-docs
+      - name: customer-service
+        url: http://localhost:8082/api/v1/v3/api-docs
+      - name: account-service
+        url: http://localhost:8083/api/v1/v3/api-docs
+      - name: transaction-service
+        url: http://localhost:8084/v3/api-docs
+      - name: loan-service
+        url: http://localhost:8085/v3/api-docs
+      - name: notification-service
+        url: http://localhost:8086/v3/api-docs

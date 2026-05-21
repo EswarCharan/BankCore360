@@ -1,0 +1,29 @@
+server:
+  port: 8087
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_db?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:Z6WAhyTjrkjZdEAzuzJOfrjpUUPbwSWpgxVVSjNpm3cGzO4bELoGH4PGst3JlamMDmFQans9m0MSZjhTGD+zbQ==}
+    expiration-ms: ${JWT_EXPIRATION:86400000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  api-docs:
+    path: /v3/api-docs
